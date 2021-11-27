@@ -352,6 +352,8 @@ I started by choosing a small change, adding failing tests for `#method_name`. I
 2. Capture the superclass
   - [x] Add failing test coverage for `super_signature`
     - I wonder if minitest has more expressive `Array` or `Enumerable` matchers
+    - Adding the minitest rubocop to see if that catches anything
+      - nothing, unless I need to create and update a .rubocop.yml file to make it happen.
   - [ ] Implement the `process_class` methods to:
     - call `super` passing in a block
     - in the block, check if the next expression is a `nil` or providing a superclass
