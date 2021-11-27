@@ -341,6 +341,10 @@ I started by choosing a small change, adding failing tests for `#method_name`. I
     - [x] call `super` passing in a block
     - [x] in the block, check if the rest of the expression matches a call to super
     - [ ] capture that method name in a `SexpMatchData`
+      - I've made this pass without that, but it is nasty
+      - So I'm going to add test coverage for files with multiple `super` callers to see if that adds pressure on the implementation.
+        - [ ] If I add more methods with calls to `super` in the test fixtures, will that cause wider spread regressions?
+        - [ ] Can I create inline examples and still play nice with rubocop?
     - [x] have the return value of `satisfy?` remain that `SexpMatchData` instance
 2. Capture the superclass
   - [ ] Add failing test coverage for `super_signature`
