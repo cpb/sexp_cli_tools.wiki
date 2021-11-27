@@ -343,7 +343,8 @@ I started by choosing a small change, adding failing tests for `#method_name`. I
     - [ ] capture that method name in a `SexpMatchData`
       - I've made this pass without that, but it is nasty
       - So I'm going to add test coverage for files with multiple `super` callers to see if that adds pressure on the implementation.
-        - [ ] If I add more methods with calls to `super` in the test fixtures, will that cause wider spread regressions?
+        - [x] If I add more methods with calls to `super` in the test fixtures, will that cause wider spread regressions?
+          - Just one, where I was lazy in reusing `MountainBike` as a test file fixture of a class without an `#initialize` method
         - [ ] Can I create inline examples and still play nice with rubocop?
     - [x] have the return value of `satisfy?` remain that `SexpMatchData` instance
 2. Capture the superclass
