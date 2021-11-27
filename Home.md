@@ -350,7 +350,8 @@ I started by choosing a small change, adding failing tests for `#method_name`. I
         - [ ] Can I create inline examples and still play nice with rubocop?
     - [x] have the return value of `satisfy?` remain that `SexpMatchData` instance
 2. Capture the superclass
-  - [ ] Add failing test coverage for `super_signature`
+  - [x] Add failing test coverage for `super_signature`
+    - I wonder if minitest has more expressive `Array` or `Enumerable` matchers
   - [ ] Implement the `process_class` methods to:
     - call `super` passing in a block
     - in the block, check if the next expression is a `nil` or providing a superclass
