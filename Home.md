@@ -337,10 +337,12 @@ I started by choosing a small change, adding failing tests for `#method_name`. I
     - [x] How bad do the tests fail if I just use the default behaviour of `MethodBasedSexpProcessor#method_locations` ?
       - Obviously the hash is wrong, so lets just start by munging with the keys.
       - This is really close!
-  - [ ] Implement the `process_defn` and `process_defs` methods to:
+  - [x] Implement the `process_defn` and `process_defs` methods to:
+    - So far I've gotten away with just `process_defn`
+    - [ ] What is `s(:defs, )`?
     - [x] call `super` passing in a block
     - [x] in the block, check if the rest of the expression matches a call to super
-    - [ ] capture that method name in a `SexpMatchData`
+    - [x] capture that method name in a `SexpMatchData`
       - I've made this pass without that, but it is nasty
       - So I'm going to add test coverage for files with multiple `super` callers to see if that adds pressure on the implementation.
         - [x] If I add more methods with calls to `super` in the test fixtures, will that cause wider spread regressions?
