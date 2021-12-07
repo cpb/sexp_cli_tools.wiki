@@ -361,6 +361,12 @@ I started by choosing a small change, adding failing tests for `#method_name`. I
       - No test requires this
     - add the superclass expression to the list of superclasses otherwise
     - also needed to add `process_until_empty` to continue processing, regression test covered that!
+3. Refactor towards [the stack methods like `MethodBasedSexpProcessor`](https://github.com/seattlerb/sexp_processor/blob/f1ada1569a980690f5c9391a4a9ef85498956477/test/test_sexp_processor.rb#L317-L328)
+  - [ ] assert members of `superclass_stack` contain the argument within the `in_superclass` block
+    - [ ] [copy `test_sexp_processor.rb` coverage for different forms of class](https://github.com/seattlerb/sexp_processor/blob/f1ada1569a980690f5c9391a4a9ef85498956477/test/test_sexp_processor.rb#L363-L371)
+  - [ ] assert value of `superclass_name` given state of `superclass_stack`
+  - [ ] refactor `SexpMatchData` to return `super_signature` and `signature` instead of the smaller components.
+  - [ ] experiment with `process_super` and `process_zsuper` instead of `process_defn` with a `satisfy?`
 
 #### Hook methods from super callers
 
