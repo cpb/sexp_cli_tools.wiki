@@ -365,7 +365,7 @@ I started by choosing a small change, adding failing tests for `#method_name`. I
   - [x] assert members of `superclass_stack` contain the argument within the `in_superclass` block
     - went with more bdd style, asserted behaviour of `#superclass_name`
     - [x] [copy `test_sexp_processor.rb` coverage for different forms of class](https://github.com/seattlerb/sexp_processor/blob/f1ada1569a980690f5c9391a4a9ef85498956477/test/test_sexp_processor.rb#L363-L371)
-  - [ ] assert value of `superclass_name` given state of `superclass_stack`
+  - [x] assert value of `superclass_name` given state of `superclass_stack`
   - [ ] refactor `SexpMatchData` to return `super_signature` and `signature` instead of the smaller components.
   - [ ] experiment with `process_super` and `process_zsuper` instead of `process_defn` with a `satisfy?`
 
