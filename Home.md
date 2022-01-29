@@ -367,7 +367,10 @@ I started by choosing a small change, adding failing tests for `#method_name`. I
     - [x] [copy `test_sexp_processor.rb` coverage for different forms of class](https://github.com/seattlerb/sexp_processor/blob/f1ada1569a980690f5c9391a4a9ef85498956477/test/test_sexp_processor.rb#L363-L371)
   - [x] assert value of `superclass_name` given state of `superclass_stack`
   - [x] refactor `SexpMatchData` to return `super_signature` and `signature` instead of the smaller components.
-  - [ ] experiment with `process_super` and `process_zsuper` instead of `process_defn` with a `satisfy?`
+  - [x] experiment with `process_super` and `process_zsuper` instead of `process_defn` with a `satisfy?`
+    - `process_super` might work for the `post_initialize` case
+    - `process_zsuper` has zero context
+    - these are good for detecting, but not for the refactoring step
 
 #### Hook methods from super callers
 
