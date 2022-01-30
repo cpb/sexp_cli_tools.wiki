@@ -275,10 +275,13 @@ Ryan was kind enough to point me towards [`MethodBasedSexpProcessor`](http://doc
 - Subclasses of `SexpProcessor` implement those hook methods to perform "processing" or rewriting when a node of a `sexp_type` is encountered.
 - [`MethodBasedSexpProcessor`](http://docs.seattlerb.org/sexp_processor/MethodBasedSexpProcessor.html) implements `process_class`, `process_module`, `process_defn` and `process_defs` … if you choose to need those methods, then you *must* call `super` …
 - `MethodBasedSexpProcessor` builds up a context stack, capturing the namespace as it descends into nested module(s), class(es) or singleton class, and finally, the method.
-- [ ] Goal: include superclass in the context
-- [ ] Goal: learn how to build an `SexpProcessor` subclass that'll pass the current tests: provide a reader to the method name that calls super
-- [ ] Goal: add to the test coverage to capture the superclass name too
+- [x] Goal: include superclass in the context
+  - [`SexpCliTools::Matchers::SuperCaller#in_superclass`](https://github.com/cpb/sexp_cli_tools/blob/93a05fb5002d2c79054b0807648f0c91b812bcb0/lib/sexp_cli_tools/matchers/super_caller.rb#L31-L35) used in the `process_class` hook
+- [x] Goal: learn how to build an `SexpProcessor` subclass that'll pass the current tests: provide a reader to the method name that calls super
+- [x] Goal: add to the test coverage to capture the superclass name too
+  - although this seems like a means not an ends
 - [ ] Goal: finish the PR by providing a flag that outputs the captured data in `Superclass#method_name` notation.
+  - in the PR I state that we need to output the match to support finding the implementation. I believe a json output will simplify consuming the results
 - After calls to `MethodBasedSexpProcessor#in_method` the `MethodBasedSexpProcessor` instance is modified. The reader `MethodBasedSexpProcessor#method_locations` [returns a map of rdoc method signatures to filename and line numbers.](https://github.com/seattlerb/sexp_processor/blob/master/test/test_sexp_processor.rb#L340)
 - [`MethodBasedSexpProcessor#signature`](https://github.com/seattlerb/sexp_processor/blob/master/test/test_sexp_processor.rb#L394) reduces the class and method stack to the current `ClassName#method_name`
 
@@ -371,6 +374,44 @@ I started by choosing a small change, adding failing tests for `#method_name`. I
     - `process_super` might work for the `post_initialize` case
     - `process_zsuper` has zero context
     - these are good for detecting, but not for the refactoring step
+
+###### Output to help refactoring
+
+**Observe**
+
+- [ ] Goal: finish the PR by providing a flag that outputs the captured data in `Superclass#method_name` notation.
+- in the PR I state that we need to output the match to support finding the implementation. I believe a json output will simplify consuming the results
+- [`SexpProcessor` README](https://github.com/seattlerb/sexp_processor/) illustrates passing a path to `RubyParser#process` and I recall that supplies additional context in `SexpProcessor` sublcasses
+- This is supposed to fulfill a future dependency, which I haven't yet created.
+- The future dependency needs at a minimum the sender and the receiver of `super`.
+
+**Orient**
+
+- We need the path to parse, without which we're going to be searching through a set hoping to find a method with the listed signature.
+- We'll have the sender's path because we're looking for calls to super. Maybe we can model the problem as a dependency graph? IE: the refactoring has dependencies on the sender and receiver, and to fulfill those needs their path, so they also have a dependency on the path. If the path is not provided it could searching to find it.
+- The inference our sexp processor comes up with doesn't consider modules prepended to the superclass, or if the superclass is an intermediary. How could we observe the runtime receiver of `super`?
+
+**Decide**
+
+- [x] [Test drive a json serialization that provides what it knows of the sender and receiver](#tdd_to_json)
+
+**Act**
+
+####### Tdd `#to_json`
+
+- I like the `#as_json` pattern, but don't depend on ActiveSupport so I wonder if or what rubocop will want me to delegate to `as_json`.
+- I'm unpracticed with minitest, compared to rspec, for hash matching, will need to check whats available.
+  - `assert_includes`/`must_include` (uses `include?`) or `assert_match` (with something that responds to `=~`)
+  - `Hash#include?` is aliased to `key?`
+  - `Hash` doesn't implement `=~`
+- `Struct#as_json` returns the `JSON` representation which could load it back up as another instance of the `Struct`
+  - [x] despite this statement in the ruby-lang docs, we might need to require 'json'
+    - **nope** **kaizen** that's an unknown to me, https://docs.ruby-lang.org/en/3.0/Struct.html#method-i-as_json
+- [x] write a method with the name
+- [ ] write a method with one hard coded value
+- [x] generalize the method
+  - got partway to here and dropped into pry to find where I could get the file and line numbers from, and it's in the `Sexp`
+    - `Sexp#file`, `Sexp#line`, `Sexp#line_max`
 
 #### Hook methods from super callers
 
